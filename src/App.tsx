@@ -7,6 +7,7 @@ import { readFlag, write } from './game/storage'
 import { useSimon } from './game/useSimon'
 
 const MUTED_KEY = 'simon:muted'
+const COPYRIGHT_START_YEAR = 2020
 
 const KEY_TO_COLOR: Record<string, Color> = {
   q: 'green',
@@ -17,6 +18,11 @@ const KEY_TO_COLOR: Record<string, Color> = {
   '2': 'red',
   '3': 'yellow',
   '4': 'blue',
+}
+
+function copyrightYears(): string {
+  const year = new Date().getFullYear()
+  return year > COPYRIGHT_START_YEAR ? `${COPYRIGHT_START_YEAR}–${year}` : String(COPYRIGHT_START_YEAR)
 }
 
 function statusText({ phase, score, sequence, inputIndex }: GameState): string {
@@ -104,7 +110,7 @@ export default function App() {
         <p className="hidden pointer-fine:block">
           Keys: <Kbd>Q</Kbd> <Kbd>W</Kbd> <Kbd>A</Kbd> <Kbd>S</Kbd> or <Kbd>1</Kbd>–<Kbd>4</Kbd>
         </p>
-        <p>© 2020 Tirth Shroff</p>
+        <p>© {copyrightYears()} Tirth Shroff</p>
       </footer>
     </div>
   )

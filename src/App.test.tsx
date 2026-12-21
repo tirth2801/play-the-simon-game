@@ -98,4 +98,10 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByText('BEST 12')).toBeInTheDocument()
   })
+
+  it('shows the copyright range through the current year', () => {
+    vi.setSystemTime(new Date('2031-03-01T12:00:00Z'))
+    render(<App />)
+    expect(screen.getByText('© 2020–2031 Tirth Shroff')).toBeInTheDocument()
+  })
 })

@@ -2,7 +2,10 @@
 
 A modern take on the classic Simon memory game. Watch the pattern, repeat it, and see how long you can keep up.
 
-![Simon game start screen](docs/screenshots/start.png)
+<p align="center">
+  <img src="docs/screenshots/start-light.png" alt="Simon start screen, light theme" width="300">
+  <img src="docs/screenshots/start-dark.png" alt="Simon start screen, dark theme" width="300">
+</p>
 
 ## Features
 
@@ -12,9 +15,10 @@ A modern take on the classic Simon memory game. Watch the pattern, repeat it, an
 - Your best score, mute setting, and theme choice are saved in the browser.
 - Works on phones and desktops, follows `prefers-reduced-motion`, and announces game status to screen readers.
 
-| Watching the sequence | Your turn | Game over |
-| --- | --- | --- |
-| ![Pad lighting up during playback](docs/screenshots/playback.png) | ![Player's turn](docs/screenshots/your-turn.png) | ![Game over screen](docs/screenshots/game-over.png) |
+| Theme | Watching the sequence | Your turn | Game over |
+| --- | --- | --- | --- |
+| Light | ![Red pad lit during sequence playback, light theme](docs/screenshots/playback-light.png) | ![Player's turn at level 3 with two steps to go, light theme](docs/screenshots/your-turn-light.png) | ![Game over screen with Play again button, light theme](docs/screenshots/game-over-light.png) |
+| Dark | ![Red pad lit during sequence playback, dark theme](docs/screenshots/playback-dark.png) | ![Player's turn at level 3 with two steps to go, dark theme](docs/screenshots/your-turn-dark.png) | ![Game over screen with Play again button, dark theme](docs/screenshots/game-over-dark.png) |
 
 ## Tech stack
 

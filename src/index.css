@@ -2,7 +2,6 @@
 
 @theme {
   --font-pixel: "Press Start 2P", ui-monospace, monospace;
-  --color-night: #011f3f;
 
   --animate-flash: flash 500ms ease-out;
   --animate-shake: shake 400ms ease-in-out;
@@ -32,14 +31,69 @@
   }
 }
 
-html {
+/* Theme tokens. The values live in :root / .dark below, so utilities like bg-page switch with the theme. */
+@theme inline {
+  --color-page: var(--page);
+  --color-glow: var(--glow);
+  --color-ink: var(--ink);
+  --color-shell: var(--shell);
+  --color-hub: var(--hub);
+  --color-hub-ink: var(--hub-ink);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-edge: var(--accent-edge);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-title-shadow: var(--title-shadow);
+  --shadow-board: var(--board-shadow);
+  --shadow-hub: var(--hub-shadow);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f3ede2;
+  --glow: #ffffff;
+  --ink: #15233b;
+  --shell: #fffdf8;
+  --hub: #efe8db;
+  --hub-ink: #15233b;
+  --accent: #fbbf24;
+  --accent-hover: #fcd34d;
+  --accent-edge: #b45309;
+  --accent-ink: #15233b;
+  --danger: #e11d48;
+  --title-shadow: #fbbf24;
+  --board-shadow: 0 30px 60px -20px rgb(90 64 30 / 0.35), 0 2px 6px rgb(90 64 30 / 0.12),
+    inset 0 -8px 16px rgb(90 64 30 / 0.08);
+  --hub-shadow: inset 0 4px 14px rgb(90 64 30 / 0.18);
+}
+
+:root.dark {
   color-scheme: dark;
+  --page: #09090b;
+  --glow: #232327;
+  --ink: #fffbeb;
+  --shell: #000000;
+  --hub: #18181b;
+  --hub-ink: #fef3c7;
+  --accent: #fcd34d;
+  --accent-hover: #fde68a;
+  --accent-edge: #b45309;
+  --accent-ink: #18181b;
+  --danger: #fda4af;
+  --title-shadow: rgb(0 0 0 / 0.6);
+  --board-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --hub-shadow: inset 0 4px 16px rgb(0 0 0 / 0.5);
+}
+
+html {
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
-  background-color: var(--color-night);
+  background-color: var(--page);
   font-family: var(--font-sans);
   user-select: none;
 }

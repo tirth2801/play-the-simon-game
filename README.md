@@ -8,7 +8,8 @@ A modern take on the classic Simon memory game. Watch the pattern, repeat it, an
 
 - The full sequence replays each round, and playback speeds up at levels 6, 10, and 14.
 - Play with the mouse, touch, or the keyboard (<kbd>Q</kbd> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> or <kbd>1</kbd>–<kbd>4</kbd>). Any key starts a game.
-- Your best score and mute setting are saved in the browser.
+- Light and dark themes. The game follows your system setting until you pick one with the sun/moon button.
+- Your best score, mute setting, and theme choice are saved in the browser.
 - Works on phones and desktops, follows `prefers-reduced-motion`, and announces game status to screen readers.
 
 | Watching the sequence | Your turn | Game over |

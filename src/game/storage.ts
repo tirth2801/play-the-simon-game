@@ -16,9 +16,25 @@ export function readFlag(key: string): boolean {
   }
 }
 
-export function write(key: string, value: number | boolean): void {
+export function readString(key: string): string | null {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+export function write(key: string, value: number | boolean | string): void {
   try {
     localStorage.setItem(key, typeof value === 'boolean' ? (value ? '1' : '0') : String(value))
+  } catch {
+    // Persistence is best effort.
+  }
+}
+
+export function remove(key: string): void {
+  try {
+    localStorage.removeItem(key)
   } catch {
     // Persistence is best effort.
   }

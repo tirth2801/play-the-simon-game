@@ -105,3 +105,45 @@ describe('App', () => {
     expect(screen.getByText('© 2020–2031 Tirth Shroff')).toBeInTheDocument()
   })
 })
+
+describe('theme', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  function stubSystemTheme(dark: boolean) {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: dark && query === '(prefers-color-scheme: dark)',
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+  }
+
+  it('follows the OS theme by default', () => {
+    stubSystemTheme(true)
+    render(<App />)
+    expect(document.documentElement).toHaveClass('dark')
+    expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument()
+  })
+
+  it('saves a chosen theme and goes back to following the OS when toggled back', () => {
+    stubSystemTheme(false)
+    render(<App />)
+    expect(document.documentElement).not.toHaveClass('dark')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }))
+    expect(document.documentElement).toHaveClass('dark')
+    expect(localStorage.getItem('simon:theme')).toBe('dark')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light theme' }))
+    expect(document.documentElement).not.toHaveClass('dark')
+    expect(localStorage.getItem('simon:theme')).toBeNull()
+  })
+
+  it('restores a saved theme over the OS theme', () => {
+    stubSystemTheme(true)
+    localStorage.setItem('simon:theme', 'light')
+    render(<App />)
+    expect(document.documentElement).not.toHaveClass('dark')
+  })
+})

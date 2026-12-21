@@ -64,11 +64,11 @@ export function Pad({ color, lit, disabled, dimmed, onPress }: PadProps) {
       onClick={() => onPress(color)}
       className={[
         'relative transition-[background-color,box-shadow,filter,opacity] duration-100',
-        'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white',
+        'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink',
         style.shape,
         lit ? `z-10 ${style.lit}` : `${style.base} shadow-[inset_0_-14px_30px_rgba(0,0,0,0.35)]`,
         disabled ? 'cursor-default' : 'cursor-pointer hover:brightness-110 active:brightness-125',
-        dimmed && !lit ? 'opacity-70' : '',
+        dimmed && !lit ? 'brightness-75 saturate-90' : '',
       ].join(' ')}
     >
       <span

@@ -1,0 +1,49 @@
+# Simon Game
+
+A modern take on the classic Simon memory game. Watch the pattern, repeat it, and see how long you can keep up.
+
+![Simon game start screen](docs/screenshots/start.png)
+
+## Features
+
+- The full sequence replays each round, and playback speeds up at levels 6, 10, and 14.
+- Play with the mouse, touch, or the keyboard (<kbd>Q</kbd> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> or <kbd>1</kbd>–<kbd>4</kbd>). Any key starts a game.
+- Your best score and mute setting are saved in the browser.
+- Works on phones and desktops, follows `prefers-reduced-motion`, and announces game status to screen readers.
+
+| Watching the sequence | Your turn | Game over |
+| --- | --- | --- |
+| ![Pad lighting up during playback](docs/screenshots/playback.png) | ![Player's turn](docs/screenshots/your-turn.png) | ![Game over screen](docs/screenshots/game-over.png) |
+
+## Tech stack
+
+- [Vite](https://vite.dev) + [React 19](https://react.dev) + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) for tests
+- [oxlint](https://oxc.rs) for linting
+
+## Getting started
+
+Requires Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev        # start the dev server
+npm test           # run the tests once
+npm run lint       # lint
+npm run build      # type-check and build to dist/
+npm run preview    # serve the production build
+```
+
+The build uses a relative base path, so you can host `dist/` from any folder. Pushes to `master` build and deploy the game to GitHub Pages through `.github/workflows/deploy.yml` (Pages source must be set to "GitHub Actions").
+
+## Project layout
+
+```
+src/
+  game/logic.ts      Pure game state machine (reducer) and timing rules
+  game/useSimon.ts   Hook that runs sequence playback and round timing
+  game/audio.ts      Preloaded sound effects with mute support
+  components/        Board, pads, and mute button
+public/sounds/       Original sound effects
+```

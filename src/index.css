@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --color-night: #011f3f;
+
+  --animate-flash: flash 500ms ease-out;
+  --animate-shake: shake 400ms ease-in-out;
+
+  @keyframes flash {
+    0% {
+      opacity: 0.55;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      translate: 0;
+    }
+    20%,
+    60% {
+      translate: -10px 0;
+    }
+    40%,
+    80% {
+      translate: 10px 0;
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-night);
+  font-family: var(--font-sans);
+  user-select: none;
+}

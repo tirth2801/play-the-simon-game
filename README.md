@@ -35,7 +35,7 @@ npm run build      # type-check and build to dist/
 npm run preview    # serve the production build
 ```
 
-The build uses a relative base path, so you can host `dist/` from any folder, including a GitHub Pages project site.
+The build uses a relative base path, so you can host `dist/` from any folder. Pushes to `master` build and deploy the game to GitHub Pages through `.github/workflows/deploy.yml` (Pages source must be set to "GitHub Actions").
 
 ## Project layout
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { playSound } from './audio'
+import { playSound, unlockAudio } from './audio'
 import { type Color, createInitialState, gameReducer, isExpected, randomColor, stepTiming } from './logic'
 import { readNumber, write } from './storage'
 
@@ -56,6 +56,7 @@ export function useSimon() {
   useEffect(() => () => window.clearTimeout(flashTimer.current), [])
 
   const start = useCallback(() => {
+    unlockAudio()
     if (Date.now() < restartLockedUntil.current) return
     dispatch({ type: 'start', next: randomColor() })
   }, [])
@@ -63,6 +64,7 @@ export function useSimon() {
   const press = useCallback(
     (color: Color) => {
       if (state.phase !== 'input') return
+      unlockAudio()
       playSound(isExpected(state, color) ? color : 'wrong')
       setLit(color)
       window.clearTimeout(flashTimer.current)

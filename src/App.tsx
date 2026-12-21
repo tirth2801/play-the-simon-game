@@ -19,8 +19,6 @@ const KEY_TO_COLOR: Record<string, Color> = {
   '4': 'blue',
 }
 
-const NON_START_KEYS = new Set(['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Escape'])
-
 function statusText({ phase, score, sequence, inputIndex }: GameState): string {
   switch (phase) {
     case 'idle':
@@ -57,7 +55,8 @@ export default function App() {
     function onKeyDown(event: KeyboardEvent) {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
       if (canStart) {
-        if (NON_START_KEYS.has(event.key)) return
+        // Printable keys and Enter only, so F5, arrows, media keys, etc. keep working.
+        if (event.key.length !== 1 && event.key !== 'Enter') return
         // Enter/Space on a focused button already fires that button's click.
         const onButton = event.target instanceof Element && event.target.closest('button')
         if (onButton && (event.key === 'Enter' || event.key === ' ')) return

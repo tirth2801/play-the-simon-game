@@ -7,6 +7,7 @@ vi.mock('./game/audio', () => ({
   playSound: vi.fn(),
   preloadSounds: vi.fn(),
   setMuted: vi.fn(),
+  unlockAudio: vi.fn(),
 }))
 
 // Small steps let React run the effects that schedule the next phase's timers.
@@ -66,12 +67,30 @@ describe('App', () => {
     expect(screen.getByTestId('level')).toHaveTextContent('1')
   })
 
-  it('starts on any key press but ignores Tab', async () => {
+  it('starts on printable keys but leaves browser keys alone', () => {
     render(<App />)
-    fireEvent.keyDown(window, { key: 'Tab' })
-    expect(screen.getByText('Press any key or tap Start')).toBeInTheDocument()
-    fireEvent.keyDown(window, { key: 'x' })
+    for (const key of ['Tab', 'F5', 'F11', 'ArrowDown', 'PageDown', 'MediaPlayPause', 'Escape']) {
+      // fireEvent returns false when the handler called preventDefault().
+      expect(fireEvent.keyDown(window, { key }), key).toBe(true)
+      expect(screen.getByText('Press any key or tap Start')).toBeInTheDocument()
+    }
+    expect(fireEvent.keyDown(window, { key: 'x' })).toBe(false)
     expect(screen.getByText('Watch closely…')).toBeInTheDocument()
+  })
+
+  it('starts on Enter', () => {
+    render(<App />)
+    fireEvent.keyDown(window, { key: 'Enter' })
+    expect(screen.getByText('Watch closely…')).toBeInTheDocument()
+  })
+
+  it('does not block unhandled keys during play', async () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
+    await advance(2000)
+    expect(fireEvent.keyDown(window, { key: 'F5' })).toBe(true)
+    expect(fireEvent.keyDown(window, { key: 'x' })).toBe(true)
+    expect(screen.getByText('Your turn · 1 to go')).toBeInTheDocument()
   })
 
   it('restores the best score from a previous session', () => {
